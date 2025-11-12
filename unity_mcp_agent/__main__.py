@@ -1,4 +1,10 @@
 from fastmcp import FastMCP
+import logging
+
+logging.basicConfig(filename="mcp_server.log", level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+def log(msg):
+    logging.info(msg)
+    print(msg)
 
 mcp = FastMCP("UnityMCP")
 
@@ -11,7 +17,7 @@ async def walk(direction: str, distance: float):
         direction: One of "forward", "backward", "left", "right"
         distance: Distance in Unity units (meters)
     """
-    print(f"Moving the agent in the {direction} direction by {distance} units.")
+    log(f"Moving the agent in the {direction} direction by {distance} units.")
     # TODO: Send command to Unity
     return {"status": "success", "action": "walk", "direction": direction, "distance": distance}
 
@@ -23,7 +29,7 @@ async def rotateY(angle: float):
     Args:
         angle: Rotation angle in degrees (positive = clockwise, negative = counter-clockwise)
     """
-    print(f"Rotating the agent around its Y axis by {angle} degrees.")
+    log(f"Rotating the agent around its Y axis by {angle} degrees.")
     # TODO: Send command to Unity
     return {"status": "success", "action": "rotate", "angle": angle}
 
@@ -37,7 +43,7 @@ async def get_position():
     position = {"x": 0.0, "y": 0.0, "z": 0.0}
     rotation = {"yaw": 0.0}  # degrees
     
-    print(f"Agent position: {position}, rotation: {rotation}")
+    log(f"Agent position: {position}, rotation: {rotation}")
     return {
         "position": position,
         "rotation": rotation
@@ -60,7 +66,7 @@ async def get_visual_information(query: str = ""):
     # TODO: Use the query parameter to filter or focus the visual information
     # For example, if query="find red objects", only return red objects
     
-    print(f"Getting visual information" + (f" with query: {query}" if query else ""))
+    log(f"Getting visual information" + (f" with query: {query}" if query else ""))
     
     visual_data = {
         "timestamp": "2024-01-01T00:00:00Z",  # TODO: Real timestamp
