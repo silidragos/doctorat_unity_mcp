@@ -1,0 +1,18 @@
+[project]
+name = "unity-mcp-agent"
+version = "0.1.0"
+description = "MCP Bridge between Unity and FastLLM"
+authors = [
+    {name = "silidragos",email = "silidragos@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.10,<=3.13.6"
+dependencies = [
+    "fastmcp (>=2.13.0.2,<3.0.0.0)",
+    "websockets (>=15.0.1,<16.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
